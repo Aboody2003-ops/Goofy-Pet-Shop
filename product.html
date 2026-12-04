@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product | Goofy Pet Shop</title>
+<meta name="description" content="Product details from Goofy Pet Shop.">
+<link rel="icon" href="assets/goofy-dog.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+</head>
+<body data-page="product">
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb" id="crumbs"></nav>
+    <div id="prod"></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/products.js"></script>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script>
+(function () {
+  var S = window.Store, T = window.I18N.t;
+  var id = new URLSearchParams(location.search).get("id");
+  var p = id ? S.product(id) : null;
+  var el = document.getElementById("prod");
+
+  if (!p) {
+    document.getElementById("crumbs").innerHTML = '<a href="index.html">' + S.esc(T("home")) + '</a>';
+    document.title = T("t.product");
+    el.innerHTML = '<div class="empty" style="margin:24px 0 56px"><h1 style="font-size:2rem">' + S.esc(T("prod.missing")) + '</h1><p class="muted">' + S.esc(T("prod.removed")) + '</p><a class="btn" href="shop.html">' + S.esc(T("prod.back")) + '</a></div>';
+    return;
+  }
+
+  var pname = S.loc(p, "name");
+  document.title = pname + " | " + S.loc(window.GOOFY, "name");
+  // Products for both dogs and cats: use the pet the visitor came from (default dogs) for the links.
+  var ctx = new URLSearchParams(location.search).get("pet");
+  var linkPet = p.pet === "both" ? (ctx === "cats" ? "cats" : "dogs") : p.pet;
+  var petUrl = "shop.html?pet=" + linkPet, catUrl = petUrl + "&amp;cat=" + p.cat;
+  document.getElementById("crumbs").innerHTML = '<a href="index.html">' + S.esc(T("home")) + '</a> &nbsp;/&nbsp; <a href="' + petUrl + '">' + S.petName(linkPet) + '</a> &nbsp;/&nbsp; <a href="' + catUrl + '">' + S.esc(S.catName(p.pet, p.cat)) + '</a> &nbsp;/&nbsp; <b>' + S.esc(pname) + '</b>';
+
+  var qty = 1;
+  el.innerHTML = '<div class="prod"><div class="prod-img">' + S.photo(p) + '</div>' +
+    '<div class="prod-info">' +
+      '<span class="card-tag">' + S.esc((S.petName(p.pet) + " · " + S.catName(p.pet, p.cat)).toUpperCase()) + '</span>' +
+      '<h1 style="font-size:2.4rem">' + S.esc(pname) + '</h1>' +
+      '<span class="muted">' + S.esc([p.brand, S.loc(p, "size")].filter(Boolean).join(" · ")) + '</span>' +
+      '<span class="prod-price">' + S.esc(S.price(p.price)) + '</span>' +
+      '<p>' + S.esc(S.loc(p, "desc")) + '</p>' +
+      (p.sample ? '<div class="notice">' + S.esc(T("prod.sample")) + '</div>' : "") +
+      (p.vetReview ? '<div class="notice">' + S.esc(T("prod.vet")) + '</div>' : "") +
+      (p.stock
+        ? '<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">' +
+            '<div class="qty"><button type="button" id="minus" aria-label="' + S.esc(T("prod.dec")) + '">&minus;</button><span id="qty" aria-live="polite">1</span><button type="button" id="plus" aria-label="' + S.esc(T("prod.inc")) + '">+</button></div>' +
+            '<button class="btn" id="add" type="button">' + S.esc(T("card.add")) + '</button></div>'
+        : '<span class="oos">' + S.esc(T("prod.oos")) + '</span>') +
+      '<div><a class="btn ghost small" href="' + catUrl + '">' + S.esc(T("prod.more", { cat: S.catName(p.pet, p.cat) })) + '</a></div>' +
+    '</div></div>';
+
+  if (p.stock) {
+    var q = document.getElementById("qty");
+    document.getElementById("minus").addEventListener("click", function () { qty = Math.max(1, qty - 1); q.textContent = qty; });
+    document.getElementById("plus").addEventListener("click", function () { qty = Math.min(20, qty + 1); q.textContent = qty; });
+    document.getElementById("add").addEventListener("click", function () { S.add(p.id, qty); window.Components.toast(T("toast.added")); });
+  }
+})();
+</script>
+</body>
+</html>
