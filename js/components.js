@@ -37,7 +37,7 @@
           '<div class="has-sub"><a class="pill" href="shop.html?pet=cats"' + cls("cats") + '>' + e(T("nav.cats")) + '</a><div class="sub">' + subLinks("cats") + '</div></div>' +
           '<a class="plain" href="brands.html"' + cls("brands") + '>' + e(T("nav.brands")) + '</a>' +
           '<a class="plain" href="book.html"' + cls("book") + '>' + e(T("nav.book")) + '</a>' +
-          '<a class="plain" href="#contact">' + e(T("nav.contact")) + '</a>' +
+          '<a class="plain" href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener">' + e(T("nav.contact")) + '</a>' +
         '</nav>' +
         '<form class="search" action="shop.html" method="get" role="search">' +
           '<label class="sr" for="hq">' + e(T("search.label")) + '</label>' +
@@ -58,7 +58,7 @@
         '<div class="foot-col"><b>' + e(T("foot.visits")) + '</b><a href="book.html">' + e(T("nav.book")) + '</a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.help")) + '</b><a href="about.html">' + e(T("foot.about")) + '</a><a href="faq.html">' + e(T("foot.faq")) + '</a><a href="policies.html#shipping">' + e(T("foot.shipping")) + '</a><a href="policies.html#returns">' + e(T("foot.returns")) + '</a><a href="policies.html#privacy">' + e(T("foot.privacy")) + '</a></div>' +
         '<div class="foot-col"><b>' + e(T("foot.contact")) + '</b>' +
-          '<span>' + T("top.wa", { n: waNum() }) + '</span>' +
+          '<a href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener">' + T("top.wa", { n: waNum() }) + '</a>' +
           '<span>' + e(T("foot.hours", { h: hoursText() })) + '</span></div>' +
       '</div><div class="wrap foot-bottom">&copy; ' + new Date().getFullYear() + ' ' + e(S.loc(G, "name")) + '. ' + e(T("foot.note")) + '</div></footer>' +
       '<a class="wa-float" href="' + S.waLink(T("wa.hello")) + '" target="_blank" rel="noopener" aria-label="' + e(T("wa.aria")) + '">' +

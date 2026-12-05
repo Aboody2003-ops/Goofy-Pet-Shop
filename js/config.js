@@ -14,7 +14,7 @@ window.GOOFY = {
 
   // WhatsApp number in international format, digits only, no + or spaces.
   // Example: "201001234567". Orders are sent to this number.
-  whatsapp: "20XXXXXXXXXX",
+  whatsapp: "201551914463",
 
   // Shown next to every price. (Assumption: change if you sell in another currency.)
   currency: "EGP",

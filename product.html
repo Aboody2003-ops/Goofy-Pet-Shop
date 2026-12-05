@@ -57,7 +57,8 @@
       '<h1 style="font-size:2.4rem">' + S.esc(pname) + '</h1>' +
       '<span class="muted">' + S.esc([p.brand, S.loc(p, "size")].filter(Boolean).join(" · ")) + '</span>' +
       '<span class="prod-price">' + S.esc(S.price(p.price)) + '</span>' +
-      '<p>' + S.esc(S.loc(p, "desc")) + '</p>' +
+      (S.loc(p, "short") ? '<p class="p-short">' + S.esc(S.loc(p, "short")) + '</p>' : "") +
+        '<p>' + S.esc(S.loc(p, "desc")) + '</p>' +
       (p.sample ? '<div class="notice">' + S.esc(T("prod.sample")) + '</div>' : "") +
       (p.vetReview ? '<div class="notice">' + S.esc(T("prod.vet")) + '</div>' : "") +
       (p.stock
