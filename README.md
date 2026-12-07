@@ -9,7 +9,7 @@ A simple pet shop website with no server and no monthly platform fee. Customers 
 | `index.html` | Home page |
 | `shop.html` | Dogs / Cats shop, categories, search, sorting |
 | `product.html` | One product page |
-| `brands.html` | Shop by Brand (built automatically from your product list) |
+| `brands.html` | Brands (built automatically from your product list) |
 | `cart.html` | Cart and "Send order on WhatsApp" |
 | `book.html` | Book a Visit (home visit request sent on WhatsApp) |
 | `about.html`, `faq.html`, `policies.html` | Info pages |
@@ -48,9 +48,9 @@ Copy this block into `js/products.js`, add a comma after the previous block, and
   stock: true, vetReview: false, sample: false },
 ```
 
-**Brands:** type the brand the same way for every product of that brand (for example `"Royal Canin"`). The Shop by Brand page, the home page brand list and the brand filter on the shop page are built from this automatically. To show a logo instead of a letter, put the file in `assets/brands/` and add a line to `GOOFY_BRAND_LOGOS` in `js/products.js`.
+**Brands:** type the brand the same way for every product of that brand (for example `"Royal Canin"`). The Brands page, the home page brand list and the brand filter on the shop page are built from this automatically. To show a logo instead of a letter, put the file in `assets/brands/` and add a line to `GOOFY_BRAND_LOGOS` in `js/products.js`.
 
-Categories you can use for `cat`: `dry-food`, `wet-food`, `treats`, `healthcare`, `toys`, `accessories`, `beds`, and `litter` (cats only). Set `stock: false` to show "Out of stock".
+Categories you can use for `cat`: `dry-food`, `wet-food`, `treats`, `supplements` (shown as "Healthcare"), `grooming`, `toys`, `accessories`, and `litter` (cats only). Set `stock: false` to show "Out of stock".
 
 ## How to publish (free, about 5 minutes)
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shop for dogs and cats | Goofy Pet Shop</title>
-<meta name="description" content="Dog and cat food, treats, healthcare products, toys, accessories, beds and cat litter from Goofy Pet Shop.">
+<meta name="description" content="Dog and cat food, treats, healthcare, grooming, toys, accessories and cat litter from Goofy Pet Shop.">
 <link rel="icon" href="assets/goofy-dog.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
 <script src="js/components.js"></script>
 <script>
 (function () {
-  var S = window.Store, C = window.GOOFY_CATEGORIES, P = window.GOOFY_PRODUCTS, Cmp = window.Components, T = window.I18N.t;
+  var S = window.Store, C = window.GOOFY_CATEGORIES, P = S.products(), Cmp = window.Components, T = window.I18N.t;
   var params = new URLSearchParams(location.search);
   var pet = params.get("pet");
   if (pet !== "dogs" && pet !== "cats") pet = "";
@@ -59,7 +59,7 @@
   if (pet && cat && !C[pet].some(function (c) { return c.slug === cat; })) cat = "";
   var q = (params.get("q") || "").trim();
   var brand = (params.get("brand") || "").trim();
-  if (brand && !P.some(function (p) { return p.brand === brand; })) brand = "";
+  if (brand && !window.GOOFY_PRODUCTS.some(function (p) { return p.brand === brand; })) brand = "";
 
   function url(next) {
     var p = [];
@@ -111,6 +111,7 @@
   var seen = {};
   scope.forEach(function (p) { if (p.brand) seen[p.brand] = true; });
   var names = Object.keys(seen).sort(function (a, b) { return a.localeCompare(b); });
+  if (brand && names.indexOf(brand) === -1) names.push(brand);
   brandSel.innerHTML = '<option value="">' + S.esc(T("shop.brand.all")) + '</option>' + names.map(function (n) {
     return '<option value="' + S.esc(n) + '">' + S.esc(n) + '</option>';
   }).join("");

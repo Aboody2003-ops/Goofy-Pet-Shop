@@ -150,6 +150,9 @@ main { display: block; }
 .brand-tile:hover { border-color: var(--teal); }
 .brand-mark { width: 72px; height: 72px; border-radius: 20px; background: var(--sky); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .brand-mark img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+.brand-mark.logo-clean { background: #fff; width: 100%; height: 84px; border-radius: 12px; justify-content: flex-start; }
+.brand-mark.logo-clean img { padding: 4px 0; object-position: left center; }
+html[dir=rtl] .brand-mark.logo-clean img { object-position: right center; }
 .brand-mark.letter { background: var(--yellow); color: var(--ink); font: 700 2rem var(--display); }
 .brand-jump { display: flex; flex-wrap: wrap; gap: 8px; }
 .brand-tile .tile-name { overflow-wrap: anywhere; }
@@ -188,6 +191,9 @@ main { display: block; }
 .prod-img .ph { min-height: 340px; border-radius: 18px; }
 .prod-img img { border-radius: 18px; width: 100%; }
 .prod-info { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.variant-picker { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+.variant-picker label { font-weight: 700; }
+.variant-picker select { width: 100%; min-height: 46px; border: 1.5px solid #B9CBDB; border-radius: 14px; padding: 0 14px; font: 1rem var(--body); background: #fff; color: var(--ink); }
 .prod-price { font: 700 2rem var(--display); }
 .notice { background: var(--cream); border-radius: 14px; padding: 14px 18px; font-size: .95rem; }
 .qty { display: inline-flex; align-items: center; border: 2px solid var(--line); border-radius: 999px; background: #fff; }

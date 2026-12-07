@@ -27,8 +27,9 @@
     loc: function (obj, field) { return I18N.loc(obj, field); },
     // Phone numbers stay left-to-right inside Arabic text.
     num: function (n) { return '<bdi dir="ltr">' + Store.esc(n) + "</bdi>"; },
+    products: function () { return window.GOOFY_PRODUCTS.filter(function (p) { return !p.hidden; }); },
     product: function (id) {
-      return window.GOOFY_PRODUCTS.filter(function (p) { return p.id === id; })[0];
+      return Store.products().filter(function (p) { return p.id === id; })[0];
     },
     petName: function (pet) { return I18N.t(pet === "cats" ? "pet.cats" : (pet === "both" ? "pet.both" : "pet.dogs")); },
     // true when a product is for the chosen pet ("both" products show under dogs and cats)
@@ -72,12 +73,15 @@
     // Brands taken from the product list. Skips empty names.
     brands: function () {
       var map = {};
-      window.GOOFY_PRODUCTS.forEach(function (p) {
+      Store.products().forEach(function (p) {
         var b = (p.brand || "").trim();
         if (!b) return;
         if (!map[b]) map[b] = { name: b, count: 0, dogs: 0, cats: 0 };
         map[b].count++;
         if (p.pet === "both") { map[b].dogs++; map[b].cats++; } else { map[b][p.pet]++; }
+      });
+      Object.keys(window.GOOFY_BRAND_LOGOS || {}).forEach(function (b) {
+        if (!map[b]) map[b] = { name: b, count: 0, dogs: 0, cats: 0 };
       });
       return Object.keys(map).sort(function (a, b) { return a.localeCompare(b); }).map(function (k) { return map[k]; });
     },

@@ -51,11 +51,22 @@
   document.getElementById("crumbs").innerHTML = '<a href="index.html">' + S.esc(T("home")) + '</a> &nbsp;/&nbsp; <a href="' + petUrl + '">' + S.petName(linkPet) + '</a> &nbsp;/&nbsp; <a href="' + catUrl + '">' + S.esc(S.catName(p.pet, p.cat)) + '</a> &nbsp;/&nbsp; <b>' + S.esc(pname) + '</b>';
 
   var qty = 1;
+  var sizeVariants = S.products().filter(function (v) {
+    return v.brand === p.brand && v.name === p.name && v.cat === p.cat && S.isFor(v, linkPet);
+  });
+  var sizePicker = sizeVariants.length > 1
+    ? '<div class="variant-picker"><label for="size-variant">' + S.esc(T("prod.size.label")) + '</label><select id="size-variant">' +
+      sizeVariants.map(function (v) {
+        return '<option value="' + S.esc(v.id) + '"' + (v.id === p.id ? ' selected' : '') + '>' +
+          S.esc(S.loc(v, "size") || S.loc(v, "name")) + '</option>';
+      }).join("") + '</select></div>'
+    : "";
   el.innerHTML = '<div class="prod"><div class="prod-img">' + S.photo(p) + '</div>' +
     '<div class="prod-info">' +
       '<span class="card-tag">' + S.esc((S.petName(p.pet) + " · " + S.catName(p.pet, p.cat)).toUpperCase()) + '</span>' +
       '<h1 style="font-size:2.4rem">' + S.esc(pname) + '</h1>' +
-      '<span class="muted">' + S.esc([p.brand, S.loc(p, "size")].filter(Boolean).join(" · ")) + '</span>' +
+      '<span class="muted">' + S.esc([p.brand, sizeVariants.length > 1 ? "" : S.loc(p, "size")].filter(Boolean).join(" · ")) + '</span>' +
+      sizePicker +
       '<span class="prod-price">' + S.esc(S.price(p.price)) + '</span>' +
       (S.loc(p, "short") ? '<p class="p-short">' + S.esc(S.loc(p, "short")) + '</p>' : "") +
         '<p>' + S.esc(S.loc(p, "desc")) + '</p>' +
@@ -68,6 +79,12 @@
         : '<span class="oos">' + S.esc(T("prod.oos")) + '</span>') +
       '<div><a class="btn ghost small" href="' + catUrl + '">' + S.esc(T("prod.more", { cat: S.catName(p.pet, p.cat) })) + '</a></div>' +
     '</div></div>';
+
+  if (sizeVariants.length > 1) {
+    document.getElementById("size-variant").addEventListener("change", function () {
+      location.href = "product.html?id=" + encodeURIComponent(this.value) + "&pet=" + linkPet;
+    });
+  }
 
   if (p.stock) {
     var q = document.getElementById("qty");

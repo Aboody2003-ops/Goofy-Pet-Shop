@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop by brand | Goofy Pet Shop</title>
+<title>Brands | Goofy Pet Shop</title>
 <meta name="description" content="Browse pet food, treats, toys, accessories and more by brand at Goofy Pet Shop.">
 <link rel="icon" href="assets/goofy-dog.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,8 +18,8 @@
 
 <main id="main">
   <div class="wrap stack" style="padding-bottom:56px">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="home">Home</a> &nbsp;/&nbsp; <b data-i18n="brands.crumb">Shop by brand</b></nav>
-    <h1 data-i18n="brands.h">Shop by brand</h1>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="home">Home</a> &nbsp;/&nbsp; <b data-i18n="brands.crumb">Brands</b></nav>
+    <h1 data-i18n="brands.h">Brands</h1>
     <p class="muted" style="max-width:40em;margin:0" data-i18n="brands.p">Pick a brand to see all its products for dogs and cats.</p>
     <div class="brand-jump" id="jump" aria-label="Jump to letter" data-i18n-aria="brands.jump"></div>
     <div class="brand-grid" id="brands"></div>
@@ -34,7 +34,7 @@
 <script>
 (function () {
   var S = window.Store, T = window.I18N.t;
-  var list = S.brands();
+  var list = S.brands().filter(function (b) { return !!S.brandLogo(b.name); });
   var el = document.getElementById("brands");
   if (!list.length) {
     el.outerHTML = '<div class="empty"><h2>' + S.esc(T("brands.soon")) + '</h2><p class="muted">' + S.esc(T("brands.soon.p")) + '</p>' +
@@ -50,14 +50,15 @@
     if (!letters[first]) { letters[first] = true; anchor = ' id="letter-' + S.esc(first) + '"'; }
     var logo = S.brandLogo(b.name);
     var mark = logo
-      ? '<span class="brand-mark"><img src="' + S.esc(logo) + '" alt="" loading="lazy"></span>'
+      ? '<span class="brand-mark logo-clean"><img src="' + S.esc(logo) + '" alt="" loading="lazy"></span>'
       : '<span class="brand-mark letter" aria-hidden="true">' + S.esc(first) + '</span>';
     var parts = [];
     if (b.dogs) parts.push(T("brands.dogs", { n: b.dogs }));
     if (b.cats) parts.push(T("brands.cats", { n: b.cats }));
+    var countText = b.count ? I18N.products(b.count) + " · " + parts.join(I18N.isAr ? "، " : ", ") : T("brands.products.soon");
     return '<a class="brand-tile"' + anchor + ' href="' + S.brandUrl(b.name) + '">' + mark +
       '<span class="tile-name">' + S.esc(b.name) + '</span>' +
-      '<span class="tile-count">' + S.esc(I18N.products(b.count) + " · " + parts.join(I18N.isAr ? "، " : ", ")) + '</span></a>';
+      '<span class="tile-count">' + S.esc(countText) + '</span></a>';
   }).join("");
 
   var jump = document.getElementById("jump");

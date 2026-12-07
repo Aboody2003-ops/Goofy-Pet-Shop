@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goofy Pet Shop | Food, treats, toys and more for dogs and cats</title>
-<meta name="description" content="Online pet shop for dog and cat food, treats, healthcare products, toys, accessories, beds and cat litter, delivered to your home.">
+<meta name="description" content="Online pet shop for dog and cat food, treats, healthcare, grooming, toys, accessories and cat litter, delivered to your home.">
 <link rel="icon" href="assets/goofy-dog.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +105,7 @@
   }).join("");
 
   // Featured products: the first in-stock product of up to four categories
-  var picks = window.GOOFY_PRODUCTS.filter(function (p) { return p.stock; }).slice(0, 4);
+  var picks = S.products().filter(function (p) { return p.stock; }).slice(0, 4);
   if (picks.length) {
     document.getElementById("featured").innerHTML = picks.map(window.Components.card).join("");
     document.getElementById("featured-section").hidden = false;
